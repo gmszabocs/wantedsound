@@ -17,16 +17,30 @@
   function buildRows() {
     $('track-list').replaceChildren();
     return tracks.map((track, i) => {
-    const li = document.createElement('li'); li.className = 'track-row';
-    const btn = document.createElement('button'); btn.className = 'track-button';
-    const number = document.createElement('span'); number.className = 'track-number'; number.setAttribute('aria-hidden','true');
-    const label = document.createElement('span');
-    const title = document.createElement('span'); title.className = 'track-name'; title.textContent = track.title;
-    const kind = document.createElement('span'); kind.className = 'track-kind'; kind.textContent = track.category;
-    const duration = document.createElement('span'); duration.className = 'track-time'; duration.textContent = time(track.duration);
-    label.append(title,kind); btn.append(number,label,duration); btn.addEventListener('click',()=>select(i,true));
-    const link = document.createElement('a'); link.className='track-out'; link.href=track.url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='↗'; link.setAttribute('aria-label',`${track.title} on Bandcamp (opens a new tab)`);
-      li.append(btn,link); $('track-list').append(li); return {li,btn,number};
+      const li = document.createElement('li'); li.className = 'track-row';
+      const btn = document.createElement('button'); btn.className = 'track-button';
+      const number = document.createElement('span'); number.className = 'track-number'; number.setAttribute('aria-hidden','true');
+      const label = document.createElement('span');
+      const title = document.createElement('span'); title.className = 'track-name'; title.textContent = track.title;
+      const kind = document.createElement('span'); kind.className = 'track-kind'; kind.textContent = track.category;
+      const duration = document.createElement('span'); duration.className = 'track-time'; duration.textContent = time(Math.round(track.duration));
+      label.append(title,kind); btn.append(number,label,duration); btn.addEventListener('click',()=>select(i,true));
+      btn.title = track.src.split('/').pop();
+      li.append(btn);
+      if (track.url) {
+        const link = document.createElement('a');
+        link.className = 'track-out';
+        link.href = track.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '↗';
+        link.setAttribute('aria-label', `${track.title} on Bandcamp (opens a new tab)`);
+        li.append(link);
+      } else {
+        li.classList.add('no-link');
+      }
+      $('track-list').append(li);
+      return {li,btn,number};
     });
   }
   function paintState() {
@@ -45,9 +59,9 @@
   function paintProgress(){
     const duration=Number.isFinite(audio.duration) ? audio.duration : tracks[index].duration;
     const percent=duration ? Math.min(100,audio.currentTime/duration*100) : 0;
-    $('seek').value=percent; $('seek').setAttribute('aria-valuetext',`${time(audio.currentTime)} of ${time(duration)}`);
+    $('seek').value=percent; $('seek').setAttribute('aria-valuetext',`${time(audio.currentTime)} of ${time(Math.round(duration))}`);
     $('wave-progress-rect').setAttribute('width',String(percent*7));
-    $('current-time').textContent=time(audio.currentTime); $('duration').textContent=time(duration);
+    $('current-time').textContent=time(audio.currentTime); $('duration').textContent=time(Math.round(duration));
   }
   function drawWaveform(){
     const values=tracks[index].waveform;
@@ -59,7 +73,7 @@
     const currentRequest=++request;
     message('');
     try { const graph = window.WantedVisualizer?.connect(); await Promise.all([audio.play(), graph]); if(currentRequest===request) paintState(); }
-    catch(error){if(currentRequest!==request || error.name==='AbortError') return; message(error.name==='NotAllowedError' ? 'One more tap on play and we’re off.' : 'That recording couldn’t load. Try again, or follow “Full recording” to Bandcamp.');paintState();}
+    catch(error){if(currentRequest!==request || error.name==='AbortError') return; message(error.name==='NotAllowedError' ? 'One more tap on play and we’re off.' : 'That recording couldn’t load. Try again or pick another sound.');paintState();}
   }
   function toggle() {
     if (audio.paused || audio.ended) {
@@ -92,12 +106,22 @@
     if(next===index && autoplay){toggle();return;}
     ++request; audio.pause(); index=(next+tracks.length)%tracks.length;
     const track=tracks[index]; audio.src=track.src;
-    $('cover').src=track.cover; $('cover').alt=`${track.title} cover artwork`;
+    const cover = $('cover');
+    cover.hidden = !track.cover;
+    if (track.cover) cover.src = track.cover;
+    else cover.removeAttribute('src');
+    cover.alt = track.cover ? `${track.title} cover artwork` : '';
+    const link = $('full-recording');
+    link.hidden = !track.url;
+    if (track.url) link.href = track.url;
+    else link.removeAttribute('href');
+    $('track-title').title = track.src.split('/').pop();
     $('track-title').textContent=track.title; $('category').textContent=track.category;
-    $('track-description').textContent=track.description; $('full-recording').href=track.url;
+    $('track-description').textContent=track.description;
     $('track-counter').textContent=`${String(index+1).padStart(2,'0')} / ${String(tracks.length).padStart(2,'0')}`;
     message('');drawWaveform();paintProgress();paintState();if(autoplay) start();
   }
+  $('cover').addEventListener('error', () => { $('cover').hidden = true; });
   $('play').addEventListener('click',toggle);
   $('previous').addEventListener('click',()=>select(index-1,true));
   $('next').addEventListener('click',()=>select(index+1,true));
@@ -122,7 +146,7 @@
       message('That’s the shortlist. There’s plenty more waiting on Bandcamp.');
     }
   });
-  audio.addEventListener('error',()=>{paintState();message('That recording couldn’t load. Try again, or follow “Full recording” to Bandcamp.');});
+  audio.addEventListener('error',()=>{paintState();message('That recording couldn’t load. Try again or pick another sound.');});
   document.addEventListener('keydown',event=>{const tag=event.target.tagName;if(event.code==='Space' && !['INPUT','BUTTON','TEXTAREA','A','SELECT'].includes(tag) && !event.target.isContentEditable){event.preventDefault();toggle();}});
   $('year').textContent = new Date().getFullYear();
   select(0, false);
