@@ -19,6 +19,9 @@
 <meta name="twitter:image" content="https://wantedsound.net/assets/megosztasikep.jpg">
 
   <style>
+    #shortlist-title, #story-title {
+      text-wrap: balance;
+    }
     .track-row.no-link .track-button {
       padding-right: 37px;
     }
@@ -41,7 +44,7 @@
     }
   </style>
   <script src="playlist.js?v=17-1" defer></script>
-  <script src="visualizer.js" defer></script>
+  <script src="visualizer.js?v=17-2" defer></script>
   <script src="player.js?v=17-1" defer></script>
 </head>
 <body>
@@ -61,18 +64,18 @@
         <div class="deck">
           <div class="deck-top mono"><span id="deck-status"><i class="signal-dot"></i> READY WHEN YOU ARE</span><span id="track-counter">01 / 04</span></div>
           <div class="live-stage">
-            <div class="visualizer-legend mono"><span>WAVE / FORM</span><span id="visualizer-state">AWAITING A WEE LISTEN</span></div>
+            <div class="visualizer-legend mono"><span>WAVEFORM</span><span id="visualizer-state">AWAITING LISTENER</span></div>
             <canvas id="live-wave" role="img" aria-label="Live waveform responding to the playing recording"></canvas>
             <span class="wave-origin mono" aria-hidden="true">+ 00</span>
           </div>
           <div class="now-playing"><img id="cover" hidden alt="" width="56" height="56"><div><p id="category" class="mono muted"></p><h2 id="track-title"></h2><p id="track-description"></p></div><a id="full-recording" class="recording-link" hidden target="_blank" rel="noopener noreferrer" aria-label="Full recording on Bandcamp">↗</a></div>
           <div class="waveform-wrap"><svg id="waveform" viewBox="0 0 700 90" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="wave-progress"><rect id="wave-progress-rect" width="0" height="90"/></clipPath></defs><g id="wave-bars" fill="#555950"></g><g id="wave-played" fill="#e8a276" clip-path="url(#wave-progress)"></g></svg><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in recording" aria-valuetext="0 seconds"></div>
           <div class="time-row mono"><span id="current-time">00:00</span><span id="duration">00:45</span></div>
-          <div class="transport"><div class="transport-main"><button class="icon-button" id="previous" aria-label="Previous recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 8 12l10 7z"/></svg></button><button class="main-play" id="play" aria-label="Play recording"><svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button><button class="icon-button" id="next" aria-label="Next recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button></div><span class="listen-note">Have a wee listen.</span><div class="volume-control"><button id="mute" class="icon-button" aria-label="Mute audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12-1c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg></button><input id="volume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume"></div></div>
+          <div class="transport"><div class="transport-main"><button class="icon-button" id="previous" aria-label="Previous recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 8 12l10 7z"/></svg></button><button class="main-play" id="play" aria-label="Play recording"><svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button><button class="icon-button" id="next" aria-label="Next recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button></div><div class="volume-control"><button id="mute" class="icon-button" aria-label="Mute audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12-1c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg></button><input id="volume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume"></div></div>
           <div class="deck-bottom mono"><span>RAW RECORDINGS / HANDPICKED EXCERPTS</span><span>HEADPHONES ON.</span></div>
           <p class="player-message" id="player-message" role="status" aria-live="polite"></p>
         </div>
-        <aside class="playlist" aria-labelledby="shortlist-title"><p class="eyebrow mono"><span class="signal-dot"></span> A FEW FROM THE FIELD</p><h2 id="shortlist-title">Pick a sound.<br> Stay a while.</h2><ol id="track-list" aria-label="Curated recording playlist"></ol><div class="archive"><p>Only a wee taste. There’s a lot more waiting<br class="desktop-break"> over on Bandcamp.</p><a class="archive-link" href="https://wantedsound.bandcamp.com/" target="_blank" rel="noopener noreferrer">Go on, have a rummage <span aria-hidden="true">↗</span></a></div></aside>
+        <aside class="playlist" aria-labelledby="shortlist-title"><p class="eyebrow mono"><span class="signal-dot"></span> A FEW FROM THE FIELD</p><h2 id="shortlist-title">Why don’t you play a sound?</h2><ol id="track-list" aria-label="Curated recording playlist"></ol><div class="archive"><p>Only a wee taste. There’s a lot more waiting<br class="desktop-break"> over on Bandcamp.</p><a class="archive-link" href="https://wantedsound.bandcamp.com/" target="_blank" rel="noopener noreferrer">Have a rummage <span aria-hidden="true">↗</span></a></div></aside>
       </div>
       <a class="story-jump mono" href="#story"><span aria-hidden="true">↓</span> THE STORY BEHIND THE SOUND</a>
       <noscript><p>JavaScript is turned off. Listen below, or explore more recordings on <a href="https://wantedsound.bandcamp.com/">Bandcamp</a>.</p><audio controls preload="none" src="assets/AMBLake,%20wind%20in%20long%20grass,%20water%20lapping%20shore,%20birds.mp3"></audio></noscript>
@@ -80,8 +83,8 @@
     </section>
 
     <section class="story wrap" id="story" aria-labelledby="story-title">
-      <div class="story-label"><p class="eyebrow mono"><span class="orange">02 /</span> THE STORY</p><h2 id="story-title">Nothing fancy.<br>Just listening.</h2></div>
-      <div class="story-copy"><p class="story-lead">The world’s making a right old racket.<br>And, it has a certain magic listening back to it!</p><p>Wanted Sound is Ben Scott’s collection of field recordings, based in Miskolc, Hungary. It’s a sonic record of places, objects, natural phenomena and the things people get up to. Some days, that means waves giving the coastline a battering. Other days, it’s the hum of a bus, a creaking pine or the hidden electrosmog from a household appliance.</p><p>The recordings are kept raw and unprocessed. There’s character in the rough edges. This little listening room offers a handful of excerpts from the archive. You’ll find more field recordings on Bandcamp, ready for a deeper listen. Stick your headphones on and give the everyday a bit of your attention.</p> <a class="bandcamp-button" href="https://wantedsound.bandcamp.com/" target="_blank" rel="noopener noreferrer">Find us on Bandcamp <span aria-hidden="true">↗</span></a></div>
+      <div class="story-label"><p class="eyebrow mono"><span class="orange">02 /</span> THE STORY</p><h2 id="story-title">Nothing too fancy.<br> Just listening.</h2></div>
+      <div class="story-copy"><p class="story-lead">The world’s making a right old racket. And, it has a certain magic!</p><p>Wanted Sound is a collection of field recordings. A sonic record of places, objects, natural phenomena and the things we get up to. Some days, that means waves giving the coastline a battering. Other days, it’s the hum of a bus, a creaking pine or the hidden electrosmog from a household appliance.</p><p>The recordings are kept raw and unprocessed. There’s character in the rough edges. This little listening room offers a handful of excerpts from the archive. You’ll find more field recordings on Bandcamp, ready for a deeper listen. Pop your headphones on and give the everyday a bit of your attention.</p> <a class="bandcamp-button" href="https://wantedsound.bandcamp.com/" target="_blank" rel="noopener noreferrer">Find us on Bandcamp <span aria-hidden="true">↗</span></a></div>
       
     </section>
   </main>

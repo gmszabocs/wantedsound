@@ -32,7 +32,6 @@
     overview.forEach((value, i) => { const h = 2 + value * height * .24; ctx.fillRect(8 + i * step, centre - h / 2, Math.max(1, step * .35), h); });
     canvas.dataset.mode = 'still';
     canvas.dataset.energy = '0';
-    label.textContent = audio.paused || audio.ended ? 'AWAITING A WEE LISTEN' : reduced.matches ? 'PLAYING / STILL VIEW' : 'RECORDING OVERVIEW';
     document.documentElement.style.setProperty('--sound-energy', '0');
   }
 
@@ -82,11 +81,11 @@
       document.documentElement.style.setProperty('--sound-energy', smoothedEnergy.toFixed(3));
       lastStat = timestamp;
     }
-    label.textContent = 'LIVE / ALL EARS';
     frame = requestAnimationFrame(draw);
   }
 
   function refresh() {
+    label.textContent = audio.paused || audio.ended || audio.error ? 'AWAITING LISTENER' : 'PLAYING';
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     if (live()) frame = requestAnimationFrame(draw); else still();
